@@ -121,6 +121,10 @@ layout: base
             <p><strong>Authors:</strong> {{ page.authors }}</p>
             {% endif %}
 
+            {% if page.collaboration %}
+            <p><strong>Collaboration:</strong> {{ page.collaboration }}</p>
+            {% endif %}
+
             <p class="publication-links">
                 <strong>Links:</strong>
                 {% if page.paper_link %}

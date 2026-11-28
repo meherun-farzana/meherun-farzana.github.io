@@ -10,7 +10,7 @@ description: >
   Personal academic portfolio of Meherun Farzana, featuring research projects,
   publications, interests, and updates in AI, NLP, and related areas.
 
-tagline: "Computer Science · NLP · AI"
+tagline: "Computer Science · NLP · Vision"
 
 keywords:
   - AI
@@ -24,7 +24,7 @@ logo: /assets/img/logo.jpg
 
 author:
   name: "Meherun Farzana"
-  email: "meherun2001@gmail.com"
+  email: "meherun.farzanaa@gmail.com"
 
 menu:
   - title: Home

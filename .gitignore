@@ -28,6 +28,7 @@ nbproject
 *.sublime-project
 *.sublime-workspace
 .idea
+*:Zone.Identifier
 
 # Folders to ignore
 node_modules

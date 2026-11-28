@@ -1,6 +1,6 @@
 ---
 layout: publication
-title: Semantic Grading of Written Answers in Low-Resource Language Bangla Using a Fine-Tuned Lightweight Language Model
+title: "Semantic Grading of Written Answers in Low-Resource Language Bangla Using a Fine-Tuned Lightweight Language Model"
 status: preprint
 description: >
   <ul>

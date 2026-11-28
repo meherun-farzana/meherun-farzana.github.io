@@ -18,10 +18,20 @@ cover: true
 <section id="education" class="onepage-section" markdown="1">
 
 <h2>Education</h2>
+- **Sept 2026 - Present**<br>
+  **M.Sc. in Computer Science & Engineering**, *University of Dhaka*<br>
 
 - **Jan 2022 - May 2026**<br>
   **B.Sc. in Computer Science & Engineering**, *University of Dhaka*<br>
   **CGPA:** 3.88 / 4.00
+
+<!-- - **Nov 2020**<br>
+  **HSC in Science**, *Chittagong College*<br>
+  **GPA:** 5.00 / 5.00
+
+- **April 2018**<br>
+  **SSC in Science**, *Chittagong University School and College*<br>
+  **GPA:** 5.00 / 5.00 -->
 
 </section>
 
@@ -29,13 +39,21 @@ cover: true
 
 <h2>Experience</h2>
 
+**Remote Research Intern**  
+*Apr 2026 - Present*  
+[Xu Lab](https://xulabs.github.io/), *Carnegie Mellon University, the USA*  
+<!-- Supervisor: [Xingjian Li](https://scholar.google.com/citations?hl=en&user=f9V0NZkAAAAJ)   -->
+Principal Investigator: [Prof. Min Xu](https://xulabs.github.io/min-xu/)
+
+- Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations.
+
 **Research Assistant**  
 *2024 - Present*      
 Cognitive Agents and Interaction Lab [**(CAIL)**](https://cognistorm.ai/), *University of Dhaka*  
 Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&user=IIb6f_4AAAAJ&view_op=list_works&sortby=pubdate)
 
 - Worked on a fine-grained question-grounded semantic evaluation framework for Text-to-SQL, focusing on whether generated SQL preserves the intent of natural-language questions beyond exact match or execution-result matching. [**Preprint here**](/research/#text-to-sql-eval).
-  
+
 - Contributed to a [**Business Intelligence Platform**](https://bi.cognistorm.ai/dashboard) that converts natural-language questions on databases into LLM-based SQL, executes the generated queries, and returns the final results through a chat interface.
 
 - Conducted research on bilingual (Bangla–English) semantic grading of written answers for low-resource educational settings, with emphasis on semantic correctness, contexual and concise feedback, and support for typed and handwritten responses. [**Preprint here**](/research/#semantic-grading).
@@ -45,6 +63,20 @@ Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&u
 </section>
 
 <section id="ongoing-research" class="onepage-section" markdown="1">
+
+<h2>Ongoing Research</h2>
+
+- **Annotation-Free Medical Image Segmentation with Foundation Models**<br>
+  *Nov 2026 - Present*<br>
+  Exploring training-free medical image segmentation beyond single-target, two-dimensional settings, with a focus on multi-target segmentation, volumetric consistency, and computational efficiency.
+
+- **Training-Free Part-Level Visual Grounding**<br>
+  *Oct 2026 - Present*<br>
+  Investigating fine-grained visual correspondence across images using pretrained foundation models, with a focus on accurate part localization and robustness to variations in support-point selection.
+
+</section>
+
+<!-- <section id="ongoing-research" class="onepage-section" markdown="1">
 
 <h2>Ongoing Research</h2>
 
@@ -65,7 +97,7 @@ Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&u
   *2025 - Present*  
   Exploring hybrid KV-cache compression strategies for long-context LLM inference to improve memory efficiency while preserving generation quality.
 
-</section>
+</section> -->
 
 <section id="news" class="onepage-section" markdown="1">
 
