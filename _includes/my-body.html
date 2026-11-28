@@ -16,6 +16,42 @@
     else window.scrollTo({ top: top ?? 0, behavior: 'instant' });
   }
 
+  function saveScrollPosition() {
+    const state = history.state;
+    history.replaceState({
+      ...state,
+      [pushState.id]: { ...state?.[pushState.id], scrollTop: window.scrollY }
+    }, document.title);
+  }
+
+  let pendingAbstract = null;
+
+  async function scrollToAbstract(main, destination) {
+    const abstract = main.querySelector('#abstract');
+    if (!abstract) return;
+    pendingAbstract = main;
+
+    // Hydejack starts the incoming animation during the same event dispatch.
+    await Promise.resolve();
+    const animations = main.getAnimations?.() ?? [];
+    const cover = main.querySelector('.publication-cover img');
+    await Promise.allSettled([...animations.map(animation => animation.finished), cover?.decode?.()]);
+    // Give the loaded cover a paint before starting the scroll.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    if (pendingAbstract === main && main.isConnected && location.href === destination) {
+      pendingAbstract = null;
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      abstract.scrollIntoView({ behavior, block: 'start' });
+    }
+  }
+
+  let publicationPath = document.querySelector('.layout-publication') ? location.pathname : null;
+  // A history traversal can leave this page without triggering Hydejack's click handler.
+  window.addEventListener('scrollend', () => {
+    if (!pendingAbstract && location.pathname === publicationPath) saveScrollPosition();
+  });
+
   if (fragmentTarget(location.hash)?.closest('#_main')) {
     const drawer = document.getElementById('_drawer');
     if (drawer?.classList.contains('cover')) {
@@ -31,25 +67,50 @@
 
   pushState.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
-    if (!link || !link.hash || link.origin !== location.origin) return;
+    if (!link || link.origin !== location.origin) return;
 
+    const normalClick = !event.defaultPrevented && !link.target &&
+      !event.button && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+    if (normalClick && link.pathname !== location.pathname && link.hash === '#abstract' &&
+        link.closest('.publication-continue') && pushState.assign) {
+      event.preventDefault();
+      event.stopPropagation();
+      saveScrollPosition();
+
+      // Keep the fragment in the history entry while letting Hydejack load at the top.
+      const page = new URL(link.href);
+      page.hash = '';
+      pushState.assign(page.href);
+      if (location.href === page.href) history.replaceState(history.state, document.title, link.href);
+      else location.assign(link.href);
+      return;
+    }
+
+    const scrollToTop = link.pathname === location.pathname && !link.hash && link.classList.contains('sidebar-title');
+    if (!link.hash && !scrollToTop) return;
     const samePage = link.pathname === location.pathname && link.search === location.search;
     const returnsHome = link.pathname === window._baseURL && link.pathname !== location.pathname;
-    if (!returnsHome && !(samePage && fragmentTarget(link.hash)?.closest('#_main'))) return;
+    if (!scrollToTop && !returnsHome && !(samePage && fragmentTarget(link.hash)?.closest('#_main'))) return;
 
-    // Let the browser handle the fragment. The sidebar's click listener still closes the drawer.
+    // Bypass Hydejack for in-page scrolling and keep the drawer's own click listener.
     history.scrollRestoration = 'auto';
     link.setAttribute('data-native-anchor', '');
     const destination = link.href;
-    const recordEntry = samePage && destination !== location.href && !event.defaultPrevented && !link.target &&
-      !event.button && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+    const recordEntry = (samePage || scrollToTop) && destination !== location.href && normalClick;
     if (recordEntry) {
       history.replaceState({ ...history.state, anchorScrollTop: window.scrollY }, document.title);
     }
 
+    if (scrollToTop && normalClick) {
+      // A plain root link would otherwise navigate to a new document.
+      event.preventDefault();
+      if (recordEntry) history.pushState({ anchorScrollTop: 0 }, document.title, destination);
+      window.scrollTo({ top: 0 });
+    }
+
     setTimeout(() => {
       link.removeAttribute('data-native-anchor');
-      if (recordEntry && location.href === destination) {
+      if (recordEntry && !scrollToTop && location.href === destination) {
         history.replaceState({ ...history.state, anchorScrollTop: null }, document.title);
       }
     }, 0);
@@ -66,10 +127,18 @@
   }, { capture: true });
 
   pushState.addEventListener('hy-push-state-after', ({ detail }) => {
-    if (detail.cause !== 'pop') return;
+    const [main] = detail.replaceEls;
+    const isPublication = main.classList.contains('layout-publication');
+    publicationPath = isPublication ? detail.url.pathname : null;
+    pendingAbstract = null;
 
-    // Restore after Hydejack replaces the main content. Forward may have no saved position yet.
-    restoreScroll(history.state?._pushState?.scrollTop);
+    if (detail.cause === 'pop') {
+      // Restore after Hydejack replaces the main content. Forward may have no saved position yet.
+      restoreScroll(history.state?._pushState?.scrollTop);
+    } else if (isPublication && detail.cause === 'push') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!detail.url.hash && location.hash === '#abstract') scrollToAbstract(main, location.href);
+    }
   });
 </script>
 
