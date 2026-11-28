@@ -52,11 +52,11 @@ Principal Investigator: [Prof. Min Xu](https://xulabs.github.io/min-xu/)
 Cognitive Agents and Interaction Lab [**(CAIL)**](https://cognistorm.ai/), *University of Dhaka*  
 Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&user=IIb6f_4AAAAJ&view_op=list_works&sortby=pubdate)
 
-- Worked on a fine-grained question-grounded semantic evaluation framework for Text-to-SQL, focusing on whether generated SQL preserves the intent of natural-language questions beyond exact match or execution-result matching. [**Preprint here**](/research/#text-to-sql-eval).
+- Worked on a fine-grained question-grounded semantic evaluation framework for Text-to-SQL, focusing on whether generated SQL preserves the intent of natural-language questions beyond exact match or execution-result matching. [**Preprint here**](#text-to-sql-eval).
 
 - Contributed to a [**Business Intelligence Platform**](https://bi.cognistorm.ai/dashboard) that converts natural-language questions on databases into LLM-based SQL, executes the generated queries, and returns the final results through a chat interface.
 
-- Conducted research on bilingual (Bangla–English) semantic grading of written answers for low-resource educational settings, with emphasis on semantic correctness, contexual and concise feedback, and support for typed and handwritten responses. [**Preprint here**](/research/#semantic-grading).
+- Conducted research on bilingual (Bangla–English) semantic grading of written answers for low-resource educational settings, with emphasis on semantic correctness, contexual and concise feedback, and support for typed and handwritten responses. [**Preprint here**](#semantic-grading).
 
 - Developed [**CognifyQ**](https://cognifyq.com/), a web-based assessment platform that ingests educational content from multiple sources, generates teacher-constrained questions, and provides automated evaluation and progress tracking.
 

@@ -44,9 +44,6 @@ legal: []
 
 permalink: /:categories/:year-:month-:day-:title/
 
-paginate: 10
-paginate_path: /page/:num/
-
 theme: jekyll-theme-hydejack
 
 accent_image: /assets/img/sidebar-bg.jpg
@@ -68,6 +65,7 @@ defaults:
   - scope:
       type: projects
     values:
+      layout: section-redirect
       seo:
         type: WebPage
 
@@ -161,7 +159,6 @@ plugins:
   - jekyll-default-layout
   - jekyll-feed
   - jekyll-optional-front-matter
-  - jekyll-paginate
   - jekyll-readme-index
   - jekyll-redirect-from
   - jekyll-relative-links

@@ -1,3 +1,78 @@
+<script type="module">
+  const pushState = document.getElementById('_pushState');
+  pushState.setAttribute('link-selector', pushState.getAttribute('link-selector') + ':not([data-native-anchor])');
+
+  function fragmentTarget(hash) {
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return null;
+    }
+  }
+
+  function restoreScroll(top) {
+    const target = fragmentTarget(location.hash);
+    if (top == null && target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: top ?? 0, behavior: 'instant' });
+  }
+
+  if (fragmentTarget(location.hash)?.closest('#_main')) {
+    const drawer = document.getElementById('_drawer');
+    if (drawer?.classList.contains('cover')) {
+      // The cover drawer can initialize before the browser reaches a direct anchor.
+      drawer.removeAttribute('opened');
+      history.replaceState({ ...history.state, closedOnce: true }, document.title);
+    }
+
+    customElements.whenDefined('hy-push-state').then(() => {
+      history.scrollRestoration = 'auto';
+    });
+  }
+
+  pushState.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || !link.hash || link.origin !== location.origin) return;
+
+    const samePage = link.pathname === location.pathname && link.search === location.search;
+    const returnsHome = link.pathname === window._baseURL && link.pathname !== location.pathname;
+    if (!returnsHome && !(samePage && fragmentTarget(link.hash)?.closest('#_main'))) return;
+
+    // Let the browser handle the fragment. The sidebar's click listener still closes the drawer.
+    history.scrollRestoration = 'auto';
+    link.setAttribute('data-native-anchor', '');
+    const destination = link.href;
+    const recordEntry = samePage && destination !== location.href && !event.defaultPrevented && !link.target &&
+      !event.button && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+    if (recordEntry) {
+      history.replaceState({ ...history.state, anchorScrollTop: window.scrollY }, document.title);
+    }
+
+    setTimeout(() => {
+      link.removeAttribute('data-native-anchor');
+      if (recordEntry && location.href === destination) {
+        history.replaceState({ ...history.state, anchorScrollTop: null }, document.title);
+      }
+    }, 0);
+  }, { capture: true });
+
+  window.addEventListener('popstate', ({ state }) => {
+    // A fragment entry can be revisited before the browser saves its smooth-scroll position.
+    if (!state || !('anchorScrollTop' in state) || pushState.pathname !== location.pathname) return;
+
+    const url = location.href;
+    requestAnimationFrame(() => {
+      if (location.href === url) restoreScroll(state.anchorScrollTop);
+    });
+  }, { capture: true });
+
+  pushState.addEventListener('hy-push-state-after', ({ detail }) => {
+    if (detail.cause !== 'pop') return;
+
+    // Restore after Hydejack replaces the main content. Forward may have no saved position yet.
+    restoreScroll(history.state?._pushState?.scrollTop);
+  });
+</script>
+
 <!--
 Code for integrating CloudFlare's email protection with Hydejack's single page app loading.
 -->

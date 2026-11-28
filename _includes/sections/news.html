@@ -15,7 +15,8 @@
 <ul class="related-posts">
 {% assign prev_date = current_date %}
 {% endif %}
-{% include_cached components/post-list-item.html post=post format=list_entry %}
+{% assign post_anchor = post.id | replace: '/', '-' | prepend: 'post' %}
+{% include_cached components/post-list-item.html post=post format=list_entry anchor=post_anchor %}
 {% if forloop.last %}
 </ul>
 {% endif %}

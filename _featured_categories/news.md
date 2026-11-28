@@ -1,8 +1,8 @@
 ---
-layout: list
+layout: section-redirect
 title: News
 slug: news
 permalink: /category/news/
-description: >
-  News, updates, milestones, and recent activities.
+redirect_anchor: news
+sitemap: false
 ---

@@ -1,0 +1,29 @@
+{%- assign page_content = content | strip -%}
+{%- if page.redirect_anchor or page_content == empty -%}
+{%- assign anchor = page.redirect_anchor | default: page.slug -%}
+{%- assign home_url = '/' | relative_url -%}
+{%- assign section_url = home_url | append: '#' | append: anchor -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ '/' | absolute_url }}">
+    <script>
+      const home = {{ home_url | jsonify }};
+      const section = {{ anchor | jsonify }};
+      let fragment = location.hash;
+      if (section === 'news') {
+        fragment = fragment.replace(/^#y-(\d{4})$/, '#news-$1');
+      }
+      location.replace(home + location.search + (fragment || '#' + section));
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ section_url }}"></noscript>
+  </head>
+  <body>
+    <a href="{{ section_url }}">{{ page.title | escape }}</a>
+  </body>
+</html>
+{%- else -%}
+{{ content }}
+{%- endif -%}
