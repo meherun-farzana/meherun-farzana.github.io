@@ -113,7 +113,9 @@ Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&u
 
 <h2 class="page-title h1 hr-bottom">Research Work</h2>
 
-A selection of my research works is listed here. You can find my ongoing works [**here**](#ongoing-research). Feel free to explore and reach me! <em>(* indicates equal contributions)</em>
+A selection of my research works is listed here. 
+<!-- You can find my ongoing works [**here**](#ongoing-research).  -->
+Feel free to explore and reach me! <em>(* indicates equal contributions)</em>
 
 {% include sections/research.html %}
 
