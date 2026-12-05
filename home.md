@@ -50,7 +50,7 @@ cover: true
 **Research Assistant**  
 *2024 - Present*      
 Cognitive Agents and Interaction Lab [**(CAIL)**](https://cognistorm.ai/), *University of Dhaka*  
-Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&user=IIb6f_4AAAAJ&view_op=list_works&sortby=pubdate)
+Supervisor: [Dr. Md. Mosaddek Khan](https://mmkhansajeeb.com/)
 
 - Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations.
 
