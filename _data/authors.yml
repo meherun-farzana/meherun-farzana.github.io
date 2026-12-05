@@ -7,9 +7,7 @@ author1:
   # Used at the bottom of each page and at the top of the `about` layout
   # Markdown enabled, can use multiple paragraphs (enabled by `|`)
   about:             |
-    Hi! I am Meherun Farzana, an M.Sc. student in **Computer Science and Engineering** from [University of Dhaka](https://www.csedu.site/). My research spans computer vision, natural language processing, and multimodal foundation models, with a current focus on **visual representation learning**. Previously, I worked on semantic parsing (Text-to-SQL) and multimodal reasoning. My current research investigates how pretrained foundation models can support visual understanding with minimal supervision, focusing on **training-free medical image segmentation and part-level visual localization**.
-
-    My research interests include:
+    Hi! I am Meherun Farzana, an M.Sc. student in **Computer Science and Engineering** at [University of Dhaka](https://www.csedu.site/). My research spans computer vision, natural language processing, and multimodal foundation models, with a current focus on **visual representation learning**. Previously, I worked on semantic parsing (Text-to-SQL) and multimodal reasoning. My current research interests include:
     - Computer Vision and Visual Representation Learning
     - Vision-Language Foundation Models
     - Natural Language Processing and Semantic Parsing

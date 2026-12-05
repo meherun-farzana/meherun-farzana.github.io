@@ -56,7 +56,7 @@ Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&u
 
 - Worked on a fine-grained question-grounded semantic evaluation framework for Text-to-SQL, focusing on whether generated SQL preserves the intent of natural-language questions beyond exact match or execution-result matching. [**Preprint here**](#text-to-sql-eval).
 
-- Contributed to a [**Business Intelligence Platform**](https://bi.cognistorm.ai/dashboard) that converts natural-language questions on databases into LLM-based SQL, executes the generated queries, and returns the final results through a chat interface.
+- Contributed to a project, [**Business Intelligence Platform**](https://bi.cognistorm.ai/dashboard), that converts natural-language questions on databases into LLM-based SQL, executes the generated queries, and returns the final results through a chat interface.
 
 - Conducted research on bilingual (Bangla–English) semantic grading of written answers for low-resource educational settings, with emphasis on semantic correctness, contexual and concise feedback, and support for typed and handwritten responses. [**Preprint here**](#semantic-grading).
 
