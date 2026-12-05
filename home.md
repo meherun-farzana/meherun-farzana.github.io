@@ -39,18 +39,20 @@ cover: true
 
 <h2>Experience</h2>
 
-**Remote Research Intern**  
+<!-- **Remote Research Intern**  
 *Apr 2026 - Present*  
 [Xu Lab](https://xulabs.github.io/), *Carnegie Mellon University, the USA*  
 <!-- Supervisor: [Xingjian Li](https://scholar.google.com/citations?hl=en&user=f9V0NZkAAAAJ)   -->
-Principal Investigator: [Prof. Min Xu](https://xulabs.github.io/min-xu/)
+<!-- Principal Investigator: [Prof. Min Xu](https://xulabs.github.io/min-xu/)
 
-- Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations.
+- Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations. --> -->
 
 **Research Assistant**  
 *2024 - Present*      
 Cognitive Agents and Interaction Lab [**(CAIL)**](https://cognistorm.ai/), *University of Dhaka*  
 Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&user=IIb6f_4AAAAJ&view_op=list_works&sortby=pubdate)
+
+- Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations.
 
 - Worked on a fine-grained question-grounded semantic evaluation framework for Text-to-SQL, focusing on whether generated SQL preserves the intent of natural-language questions beyond exact match or execution-result matching. [**Preprint here**](#text-to-sql-eval).
 
@@ -64,7 +66,7 @@ Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&u
 
 <section id="ongoing-research" class="onepage-section" markdown="1">
 
-<h2>Ongoing Research</h2>
+<!-- <h2>Ongoing Research</h2>
 
 - **Annotation-Free Medical Image Segmentation with Foundation Models**<br>
   *Nov 2026 - Present*<br>
@@ -74,7 +76,7 @@ Supervisor: [Dr. Md. Mosaddek Khan](https://scholar.google.com/citations?hl=en&u
   *Oct 2026 - Present*<br>
   Investigating fine-grained visual correspondence across images using pretrained foundation models, with a focus on accurate part localization and robustness to variations in support-point selection.
 
-</section>
+</section> -->
 
 <!-- <section id="ongoing-research" class="onepage-section" markdown="1">
 
