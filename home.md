@@ -45,7 +45,7 @@ cover: true
 <!-- Supervisor: [Xingjian Li](https://scholar.google.com/citations?hl=en&user=f9V0NZkAAAAJ)   -->
 <!-- Principal Investigator: [Prof. Min Xu](https://xulabs.github.io/min-xu/)
 
-- Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations. --> -->
+- Introduced [**MedSWIFT**](#medswift), a training-free, text-prompted medical image segmentation methodology that resolves region selection, spatial granularity, and object extent using pretrained visual and medical vision-language representations, without task-specific training or pixel-level annotations. --> 
 
 **Research Assistant**  
 *2024 - Present*      

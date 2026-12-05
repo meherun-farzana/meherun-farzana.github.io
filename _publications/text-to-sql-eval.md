@@ -8,7 +8,7 @@ description: >
     <li>Combined gold-SQL-agnostic and gold-SQL-contrastive semantic views to evaluate SQL correctness beyond exact match and execution-result matching.</li>
   </ul>
 image: /assets/img/publications/qsem_archi.jpg
-venue: <strong>ACL Rolling Review</strong> <i>(Reviewed)</i>
+venue: <strong>2026</strong> <i>(Reviewed)</i>
 authors: Md. Mahmudul Hasan*, <strong>Meherun Farzana*</strong>, Mehrajul Abadin Miraj, Aniket Joarder, Mahmudul Hasan, Abir Chakraborty Partha, Md. Ahasanul Alam, Md. Tanvir Alam, Redwan Ahmed Rizvee, Md. Fahim Arefin, Md Mahmudur Rahman, Md. Mosaddek Khan
 # paper_link: /assets/papers/qsem.pdf
 # website_link: https://bi.cognistorm.ai/login 
